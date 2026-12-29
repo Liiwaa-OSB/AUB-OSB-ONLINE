@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    <link rel="icon" href="images/favicon.ico" type="image/png">
-    <link rel="stylesheet" href="css/main-v2.css" />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/main-dec26.css" />
 
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -23,9 +23,6 @@
         /* Hero */
         .hero {
             background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), url(images/AUB-OSB-Behavioral-banner.jpg) center 55% / cover no-repeat;
-            padding: calc(60vh - 325px) 0 2rem 0;
-            position: relative;
-            height: 60vh;
         }
 
         .hero__content {
@@ -47,7 +44,7 @@
         }
     </style>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main-dec26.js" defer></script>
 </head>
 
 <body>
@@ -220,31 +217,6 @@
             </div>
         </section>
 
-        <script>
-            document.querySelectorAll('.reason-card').forEach(card => {
-                card.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    if (window.matchMedia("(hover: none)").matches) {
-                        this.classList.toggle('flipped');
-                        document.querySelectorAll('.reason-card').forEach(otherCard => {
-                            if (otherCard !== this && otherCard.classList.contains('flipped')) {
-                                otherCard.classList.remove('flipped');
-                            }
-                        });
-                    }
-                });
-            });
-
-            document.addEventListener('click', function (e) {
-                if (window.matchMedia("(hover: none)").matches) {
-                    if (!e.target.closest('.reason-card')) {
-                        document.querySelectorAll('.reason-card.flipped').forEach(card => {
-                            card.classList.remove('flipped');
-                        });
-                    }
-                }
-            });
-        </script>
 
         <!-- INSTRUCTOR -->
         <section class="section" style="background: #f5f5f5">
@@ -364,7 +336,7 @@
 
         <!-- CTA SECTION -->
         <section class="cta contact-us-section">
-            <div class="cta__overlay" style="background: rgba(0, 0, 0, 0.2)"></div>
+            <div class="cta__overlay"></div>
             <div class="container">
                 <div class="cta__content">
                     <h2 class="cta__title">Can't Find What You're Looking For?</h2>

@@ -9,14 +9,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    <link rel="icon" href="images/logos/favicon.ico" type="image/png">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
-    <link rel="stylesheet" href="css/menu.css" />
-    <link rel="stylesheet" href="css/main-v2.css" />
-    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/main-dec26.css" />
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        /* menu */
+        .osb-dropdown #entrepreneurship-innovation-online-diploma {
+            color: var(--color-primary);
+        }
+
+        /* Hero (TODO: add the Entrepreneurship banner and certificate images) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(images/black.jpg) center 55% / cover no-repeat;
+        }
+
+        @media (max-width: 480px) {
+            .hero .hero__title {
+                font-size: clamp(1.75rem, 8.5vw, 3rem);
+            }
+        }
+
         /* --- New Section: Stats Banner (Testimonials Rating) --- */
         .stats-banner {
             background: #f8fafc;
@@ -149,53 +163,8 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- New Section: FAQ Accordion --- */
-        .faq-item {
-            border-bottom: 1px solid var(--color-border-light);
-            padding: 1.25rem 0;
-        }
         .faq-item:last-child {
             border-bottom: none;
-        }
-        .faq-item__question {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--color-primary-dark);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            background: transparent;
-            border: none;
-            width: 100%;
-            text-align: left;
-            font-family: inherit;
-            padding: 0;
-        }
-        .faq-item__question:hover {
-            color: var(--color-primary);
-        }
-        .faq-item__question .faq-item__toggle {
-            font-size: 1.5rem;
-            line-height: 1;
-            color: #6b7280;
-            transition: transform 0.3s;
-        }
-        .faq-item.open .faq-item__question .faq-item__toggle {
-            transform: rotate(45deg);
-        }
-        .faq-item__answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-            padding: 0 0 0 0;
-            color: #4b5563;
-            line-height: 1.6;
-        }
-        .faq-item.open .faq-item__answer {
-            max-height: 600px;
-            padding: 1rem 0 0.25rem 0;
         }
 
         /* --- Responsive tweaks for new sections --- */
@@ -217,14 +186,16 @@
         }
     </style>
 
-    <script src="js/main.js" defer></script>
-    <script src="js/menu-v1.js" defer></script>
+    <script src="js/main-dec26.js" defer></script>
 </head>
 
 <body>
+    <div id="menu-placeholder"></div>
+    <script src="https://www.aub.edu.lb/osb/AUB_OSB_shared_components/menu-load-nov26.js"></script>
+
     <main>
         <!-- ===== HERO ===== -->
-        <section class="hero" style="background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(images/AUB-OSB-Entrepreneurship-banner.jpg) center 55% / cover no-repeat; height: 60vh; padding: calc(60vh - 325px) 0 2rem 0;">
+        <section class="hero">
             <div class="hero__overlay"></div>
             <div class="container">
                 <div class="hero__content hero__content--left">
@@ -298,7 +269,7 @@
             <div class="container">
                 <div class="split-layout">
                     <div class="split-image">
-                        <img src="images/AUB-OSB-Entrepreneurship-certificate.jpg" alt="Entrepreneurship Diploma">
+                        <img src="images/black.jpg" alt="Entrepreneurship Diploma">
                     </div>
                     <div>
                         <h2 class="section-title" style="margin-top:0;">The Diploma</h2>
@@ -319,7 +290,7 @@
         <!-- ===== TARGET AUDIENCE / PROGRAM BENEFITS ===== -->
         <section class="section" style="background: #fbfdff; padding: 3rem 0;">
             <div class="container">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                <div class="two-col-grid" style="gap: 3rem;">
                     <!-- Target Audience -->
                     <div>
                         <h2 class="section-title" style="font-size: 1.8rem;">Target Audience</h2>
@@ -372,7 +343,7 @@
                 <h2 class="section-title">Admission Requirements</h2>
                 <div class="admission-block" style="border-left-color: var(--color-primary);">
                     <ul class="admission-list" style="list-style: disc;">
-                        <li><strong>English Language Proficiency:</strong> Learners must meet the English Language Proficiency Requirement (ELPR). For more info, please consult the <a href="#" style="color: var(--color-primary);">FAQs</a>.</li>
+                        <li><strong>English Language Proficiency:</strong> Learners must meet the English Language Proficiency Requirement (ELPR). For more info, please consult the <a href="#faqs" style="color: var(--color-primary);">FAQs</a>.</li>
                         <li><strong>Bachelor’s Degree:</strong> An undergraduate Bachelor's degree from most institutions is welcomed but requires the approval of the Faculty Graduate Studies Committee (FGSC).</li>
                     </ul>
                 </div>
@@ -383,7 +354,7 @@
         <section class="section" style="background: #f8fafc;">
             <div class="container">
                 <h2 class="section-title">Tuition &amp; Fees</h2>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="two-col-grid">
                     <div>
                         <p style="font-size: 1.5rem; font-weight: 700; color: var(--color-primary-dark);">Pay as you go.</p>
                         <p style="font-size: 2rem; font-weight: 800; color: var(--color-primary);">$3,600*</p>
@@ -522,7 +493,7 @@
         </section>
 
         <!-- ===== FAQ'S (Accordion) ===== -->
-        <section class="section" style="background: #ffffff;">
+        <section id="faqs" class="section" style="background: #ffffff;">
             <div class="container">
                 <h2 class="section-title">FAQ's</h2>
                 <div class="faq-item open">
@@ -617,8 +588,8 @@
         </section>
 
         <!-- ===== CTA SECTION ===== -->
-        <section class="cta contact-us-section" style="background: rgba(67, 68, 68, 0.6);">
-            <div class="cta__overlay" style="background: rgba(0, 0, 0, 0.2);"></div>
+        <section class="cta contact-us-section">
+            <div class="cta__overlay"></div>
             <div class="container">
                 <div class="cta__content">
                     <h2 class="cta__title">Ready to Innovate?</h2>
@@ -671,52 +642,11 @@
         </a>
     </div>
 
+    <div id="footer-placeholder"></div>
+    <script src="https://www.aub.edu.lb/osb/AUB_OSB_shared_components/footer-load-V.js"></script>
+
     <script>
         lucide.createIcons();
-
-        // --- Tab logic for Course Details ---
-        document.querySelectorAll('.course-tabs__btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                // Remove active class from all tabs and panels
-                document.querySelectorAll('.course-tabs__btn').forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.course-panel').forEach(p => p.classList.remove('active'));
-
-                // Activate current tab
-                this.classList.add('active');
-
-                // Show corresponding panel
-                const panelId = this.getAttribute('data-tab');
-                const panel = document.getElementById('panel-' + panelId);
-                if (panel) panel.classList.add('active');
-            });
-        });
-
-        // --- FAQ Accordion logic ---
-        document.querySelectorAll('.faq-item__question').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const item = this.closest('.faq-item');
-                item.classList.toggle('open');
-            });
-        });
-
-        // --- Carousel logic (reusing from fintech page) ---
-        function initCarousel(carouselElement, containerSelector, trackSelector, prevBtnSelector, nextBtnSelector) {
-            const container = carouselElement.querySelector(containerSelector);
-            const track = carouselElement.querySelector(trackSelector);
-            const prevBtn = carouselElement.querySelector(prevBtnSelector);
-            const nextBtn = carouselElement.querySelector(nextBtnSelector);
-            if (!container || !track) return;
-
-            const slide = () => {
-                const scrollAmount = container.clientWidth;
-                if (nextBtn && prevBtn) {
-                    nextBtn.onclick = () => { container.scrollBy({ left: scrollAmount * 0.9, behavior: 'smooth' }); };
-                    prevBtn.onclick = () => { container.scrollBy({ left: -scrollAmount * 0.9, behavior: 'smooth' }); };
-                }
-            };
-            slide();
-            window.addEventListener('resize', () => slide());
-        }
     </script>
 </body>
 

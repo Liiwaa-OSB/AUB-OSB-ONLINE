@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    <link rel="icon" href="images/favicon.ico" type="image/png">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
-    <link rel="stylesheet" href="css/main-v2.css" />
+    <link rel="stylesheet" href="css/main-dec26.css" />
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
@@ -26,7 +26,7 @@
         }
     </style>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main-dec26.js" defer></script>
 </head>
 
 <body>
@@ -199,7 +199,7 @@
         <!-- CURRICULUM -->
         <section class="section">
             <div class="container">
-                <h2 class="section-title">Curriculum</h2>
+                <h2 class="section-title">The Curriculum</h2>
                 <p class="body-text" style="margin-bottom: 2rem;">Twelve modules, covering the foundations of
                     international trade and then trade-based financial crime.</p>
                 <div class="curriculum-grid">
@@ -276,7 +276,7 @@
         <section class="section enroll-section">
             <div class="container">
                 <h2 class="section-title">WHO SHOULD ENROLL?</h2>
-                <div class="enroll-layout enroll-layout--stack">
+                <div class="enroll-layout">
                     <div class="enroll-content">
                         <p class="enroll-intro">
                             The program is open to public and private sector professionals, as well as individuals
@@ -536,7 +536,7 @@
 
         <!-- CTA SECTION (contact) -->
         <section class="cta contact-us-section">
-            <div class="cta__overlay" style="background: rgba(0, 0, 0, 0.2)"></div>
+            <div class="cta__overlay"></div>
             <div class="container">
                 <div class="cta__content">
                     <h2 class="cta__title">Can't Find What You're Looking For?</h2>
@@ -598,55 +598,6 @@
 
     <script>
         lucide.createIcons();
-
-        // Flip cards on touch devices
-        document.addEventListener('click', function (e) {
-            if (!window.matchMedia("(hover: none)").matches) return;
-            const clicked = e.target.closest('.reason-card');
-            document.querySelectorAll('.reason-card').forEach(card => {
-                if (card === clicked) card.classList.toggle('flipped');
-                else card.classList.remove('flipped');
-            });
-        });
-
-        // FAQ accordion
-        const faqItems = document.querySelectorAll('.faq-item');
-        faqItems.forEach(item => {
-            item.querySelector('.faq-item__question').addEventListener('click', () => {
-                const open = !item.classList.contains('open');
-                faqItems.forEach(other => {
-                    const isTarget = other === item && open;
-                    other.classList.toggle('open', isTarget);
-                    other.querySelector('.faq-item__question').setAttribute('aria-expanded', isTarget);
-                });
-            });
-        });
-
-        // Application areas carousel
-        (function () {
-            const carousel = document.querySelector("#appCarousel");
-            const container = carousel.querySelector(".js-carousel-container-app");
-            const prevBtn = carousel.querySelector(".js-prev-app");
-            const nextBtn = carousel.querySelector(".js-next-app");
-
-            function getScrollAmount() {
-                const slide = container.querySelector(".carousel__slide");
-                const styles = window.getComputedStyle(container.querySelector(".carousel__track"));
-                return slide.getBoundingClientRect().width + parseFloat(styles.columnGap || 0);
-            }
-
-            function updateButtons() {
-                const maxScroll = container.scrollWidth - container.clientWidth;
-                prevBtn.disabled = container.scrollLeft <= 5;
-                nextBtn.disabled = container.scrollLeft >= maxScroll - 5;
-            }
-
-            prevBtn.addEventListener("click", () => container.scrollBy({ left: -getScrollAmount(), behavior: "smooth" }));
-            nextBtn.addEventListener("click", () => container.scrollBy({ left: getScrollAmount(), behavior: "smooth" }));
-            container.addEventListener("scroll", updateButtons, { passive: true });
-            window.addEventListener("resize", updateButtons);
-            updateButtons();
-        })();
     </script>
 </body>
 

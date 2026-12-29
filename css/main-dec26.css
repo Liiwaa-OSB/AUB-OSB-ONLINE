@@ -124,15 +124,11 @@ body {
   transform: scale(1.03);
 }
 
-/* Hero */
-@media (max-width: 1024px) {
-  .three-col-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .hero {
-    background-position: 24% 55%;
-  }
+/* ===== HERO (each page sets only its background image) ===== */
+.hero {
+  min-height: 60vh;
+  padding: max(1.5rem, calc(60vh - 325px)) 0 2rem;
+  position: relative;
 }
 
 .hero__content {
@@ -233,34 +229,7 @@ body {
   gap: 2rem;
 }
 
-.two-col-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-}
-
-/* Three‑column grid for the certificate cards */
-.three-col-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-@media (max-width: 1024px) {
-  .three-col-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (max-width: 768px) {
-  .three-col-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: calc(60vh - 370px) 0 2rem 0;
-  }
-
   .hero__title {
     font-size: 3rem;
   }
@@ -292,9 +261,10 @@ body {
 }
 
 .reason-card__inner {
-  position: relative;
+  display: grid;
   width: 100%;
-  height: 250px;
+  height: 100%;
+  min-height: 250px;
   transition: transform 0.6s;
   transform-style: preserve-3d;
 }
@@ -307,9 +277,7 @@ body {
 /* Front and back common styles - CRITICAL: uses inset:0 */
 .reason-card__front,
 .reason-card__back {
-  position: absolute;
-  inset: 0;
-  /* ← KEY: makes it work on Safari Mobile */
+  grid-area: 1 / 1;
   border-radius: 16px;
   padding: 2rem;
   backface-visibility: hidden;
@@ -382,10 +350,6 @@ body {
   .three-col-grid {
     grid-template-columns: 1fr;
   }
-
-  .reason-card__inner {
-    height: 250px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -443,7 +407,7 @@ body {
 /* ===== INSTRUCTOR ===== */
 .instructor-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
 }
@@ -463,6 +427,7 @@ body {
 
 .instructor-grid__image img {
   max-width: 100%;
+  height: auto;
 }
 
 .instructor-img {
@@ -1055,6 +1020,10 @@ body {
 }
 
 /* Special Design */
+.contact-us-section .cta__overlay {
+  background: rgba(0, 0, 0, 0.2);
+}
+
 .contact-us-section {
   background: rgba(67, 68, 68, 0.6);
 }
@@ -1356,7 +1325,7 @@ hr {
 
 /* ===== ENROLL: stack on mobile ===== */
 @media (max-width: 768px) {
-  .enroll-layout.enroll-layout--stack {
+  .enroll-layout {
     grid-template-columns: 1fr;
   }
 }
@@ -1499,6 +1468,10 @@ hr {
   color: var(--color-primary-dark);
 }
 
+.faq-item__question:hover {
+  color: var(--color-primary);
+}
+
 .faq-item__toggle {
   font-size: 1.5rem;
   line-height: 1;
@@ -1523,4 +1496,11 @@ hr {
   max-height: 600px;
   padding-top: 0.75rem;
   visibility: visible;
+}
+
+/* ===== SMALL PHONES ===== */
+@media (max-width: 360px) {
+  .hero__title {
+    font-size: 2.5rem;
+  }
 }

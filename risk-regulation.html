@@ -9,22 +9,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-    <link rel="icon" href="images/favicon.ico" type="image/png">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
-    <link rel="stylesheet" href="css/main-v2.css" />
+    <link rel="stylesheet" href="css/main-dec26.css" />
 
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         /* menu */
-        .osb-dropdown #rist-regulation {
+        .osb-dropdown #risk-and-regulation {
             color: var(--color-primary);
         }
         /* Hero */
         .hero {
             background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(images/AUB-OSB-Risk-banner.jpg) center 55% / cover no-repeat;
-            padding: calc(60vh - 325px) 0 2rem 0;
-            position: relative;
-            height: 60vh;
         }
 
         /* ===== OPTION A: Tooltip on the Cost card ===== */
@@ -131,7 +128,7 @@
             font-size: 1.2rem;
         }
 
-        /*  in main-v2.css but caching */
+        /*  in main-dec26.css but caching */
         .detail-border-box {
             overflow: visible;
         }
@@ -140,9 +137,21 @@
         .detail-item-v__value {
             font-size: 1.1rem;
         }
+        /* keep the tooltip on screen (it causes sideways scrolling otherwise) */
+        @media (min-width: 769px) and (max-width: 1340px) {
+            .info-tip__bubble { left: auto; right: -20px; transform: translateY(4px); }
+            .info-tip__bubble::after { left: auto; right: 22px; transform: none; }
+            .info-tip:hover .info-tip__bubble, .info-tip:focus .info-tip__bubble, .info-tip:focus-within .info-tip__bubble { transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .info-tip__bubble { left: -90px; transform: translateY(4px); }
+            .info-tip__bubble::after { left: 98px; }
+            .info-tip:hover .info-tip__bubble, .info-tip:focus .info-tip__bubble, .info-tip:focus-within .info-tip__bubble { transform: translateY(0); }
+        }
     </style>
 
-    <script src="js/main.js" defer></script>
+    <script src="js/main-dec26.js" defer></script>
 </head>
 
 <body>
@@ -316,31 +325,6 @@
                 </div>
             </div>
         </section>
-        <script>
-            document.querySelectorAll('.reason-card').forEach(card => {
-                card.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    if (window.matchMedia("(hover: none)").matches) {
-                        this.classList.toggle('flipped');
-                        document.querySelectorAll('.reason-card').forEach(otherCard => {
-                            if (otherCard !== this && otherCard.classList.contains('flipped')) {
-                                otherCard.classList.remove('flipped');
-                            }
-                        });
-                    }
-                });
-            });
-
-            document.addEventListener('click', function (e) {
-                if (window.matchMedia("(hover: none)").matches) {
-                    if (!e.target.closest('.reason-card')) {
-                        document.querySelectorAll('.reason-card.flipped').forEach(card => {
-                            card.classList.remove('flipped');
-                        });
-                    }
-                }
-            });
-        </script>
 
         <!-- PROGRAM STRUCTURE -->
         <section class="section" style="background: #ffffff;">
@@ -512,7 +496,7 @@
             <div class="container">
                 <h2 class="section-title">Application Areas</h2>
                 <div class="carousel js-carousel-app" id="appCarousel">
-                    <button class="carousel__btn carousel__btn--prev js-prev-app">‹</button>
+                    <button class="carousel__btn carousel__btn--prev js-prev-app" aria-label="Previous">‹</button>
                     <div class="carousel__container js-carousel-container-app">
                         <div class="carousel__track js-track-app">
                             <div class="carousel__slide">
@@ -553,7 +537,7 @@
                             </div>
                         </div>
                     </div>
-                    <button class="carousel__btn carousel__btn--next js-next-app">›</button>
+                    <button class="carousel__btn carousel__btn--next js-next-app" aria-label="Next">›</button>
                 </div>
             </div>
         </section>
@@ -612,7 +596,7 @@
 
         <!-- CTA SECTION (contact) -->
         <section class="cta contact-us-section">
-            <div class="cta__overlay" style="background: rgba(0, 0, 0, 0.2)"></div>
+            <div class="cta__overlay"></div>
             <div class="container">
                 <div class="cta__content">
                     <h2 class="cta__title">Can't Find What You're Looking For?</h2>
@@ -678,66 +662,6 @@
 
     <script>
         lucide.createIcons();
-
-        document.addEventListener("DOMContentLoaded", () => {
-            initCarousel("#appCarousel");
-        });
-
-        function initCarousel(selector) {
-            const carousel = document.querySelector(selector);
-            if (!carousel) return;
-
-            const container = carousel.querySelector(".js-carousel-container-app");
-            const prevBtn = carousel.querySelector(".js-prev-app");
-            const nextBtn = carousel.querySelector(".js-next-app");
-
-            if (!container || !prevBtn || !nextBtn) return;
-
-            function getScrollAmount() {
-                const slide = container.querySelector(".carousel__slide");
-                if (!slide) return container.clientWidth;
-
-                const slideWidth = slide.getBoundingClientRect().width;
-                const styles = window.getComputedStyle(container.querySelector(".carousel__track"));
-                const gap = parseFloat(styles.columnGap || styles.gap || 0);
-
-                return slideWidth + gap;
-            }
-
-            function smoothScroll(amount) {
-                const target = container.scrollLeft + amount;
-
-                if ("scrollBehavior" in document.documentElement.style) {
-                    container.scrollTo({
-                        left: target,
-                        behavior: "smooth"
-                    });
-                } else {
-                    container.scrollLeft = target;
-                }
-            }
-
-            function updateButtons() {
-                const maxScroll = container.scrollWidth - container.clientWidth;
-
-                prevBtn.disabled = container.scrollLeft <= 5;
-                nextBtn.disabled = container.scrollLeft >= maxScroll - 5;
-            }
-
-            prevBtn.addEventListener("click", () => {
-                smoothScroll(-getScrollAmount());
-            });
-
-            nextBtn.addEventListener("click", () => {
-                smoothScroll(getScrollAmount());
-            });
-
-            container.addEventListener("scroll", updateButtons, { passive: true });
-
-            window.addEventListener("resize", updateButtons);
-
-            updateButtons();
-        }
     </script>
 </body>
 
